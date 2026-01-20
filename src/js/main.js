@@ -745,7 +745,6 @@ function addMealToFoodLog(meal) {
   }
 }
 
-// Render food log items
 function renderFoodLog() {
   const list = document.getElementById("logged-items-list");
   const todayMeals = getTodayMeals();
@@ -764,7 +763,6 @@ function renderFoodLog() {
     }
   }
 
-  // Empty state
   if (todayMeals.length === 0) {
     list.innerHTML =
       '<div class="text-center py-8 text-gray-500"><i class="fa-solid fa-utensils text-4xl mb-3 text-gray-300"></i><p class="font-medium">No meals logged today</p><p class="text-sm">Add meals from the Meals page or scan products</p></div>';
@@ -773,7 +771,6 @@ function renderFoodLog() {
     return;
   }
 
-  // Build HTML for each meal
   let html = "";
   for (let i = 0; i < todayMeals.length; i++) {
     const meal = todayMeals[i];
@@ -835,7 +832,6 @@ function buildMealCard(meal) {
   return card;
 }
 
-// Remove meal from log
 window.removeMeal = function (mealId) {
   const foodLog = JSON.parse(localStorage.getItem("foodLog")) || [];
   const updatedLog = foodLog.filter((meal) => meal.id !== mealId);
@@ -843,7 +839,6 @@ window.removeMeal = function (mealId) {
   renderFoodLog();
 };
 
-// Clear all food log items
 window.clearFoodLog = function () {
   if (confirm("Are you sure you want to clear all logged items?")) {
     localStorage.removeItem("foodLog");
@@ -862,7 +857,6 @@ window.clearFoodLog = function () {
   }
 };
 
-// Render weekly overview
 function renderWeeklyOverview() {
   const weekContainer = document.getElementById("weekly-overview-container");
   if (!weekContainer) return;
@@ -871,15 +865,12 @@ function renderWeeklyOverview() {
   const today = new Date();
   const dayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
-  // Build week days
   let weekDays = [];
   for (let i = 6; i >= 0; i--) {
     const date = new Date(today);
     date.setDate(date.getDate() - i);
     weekDays.push(date);
   }
-
-  // const dayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
   const weekHTML = weekDays
     .map((date, index) => {
@@ -920,9 +911,7 @@ function renderWeeklyOverview() {
   `;
 }
 
-// Update nutrition progress
 function updateProgress(todayMeals) {
-  // Calculate totals
   let totalCalories = 0;
   let totalProtein = 0;
   let totalCarbs = 0;
@@ -936,16 +925,12 @@ function updateProgress(todayMeals) {
     totalFat += parseFloat(meal.fat) || 0;
   }
 
-  // Update Calories
   updateProgressBar("Calories", totalCalories, 2000, "kcal");
 
-  // Update Protein
   updateProgressBar("Protein", totalProtein, 50, "g");
 
-  // Update Carbs
   updateProgressBar("Carbs", totalCarbs, 250, "g");
 
-  // Update Fat
   updateProgressBar("Fat", totalFat, 65, "g");
 }
 
@@ -979,7 +964,6 @@ function setProgress(label, value, max) {
   }
 }
 
-// Log meal button handler
 let nutritionDataForLog = null;
 let currentMealDetails = null;
 
@@ -999,7 +983,6 @@ document.getElementById("log-meal-btn").addEventListener("click", async () => {
   }
 });
 
-// Modal handlers
 const cancelBtn = document.getElementById("cancel-log-meal");
 if (cancelBtn) {
   cancelBtn.addEventListener("click", () => {
@@ -1058,7 +1041,6 @@ if (confirmBtn) {
   });
 }
 
-// Servings controls
 const increaseBtn = document.getElementById("increase-servings");
 const decreaseBtn = document.getElementById("decrease-servings");
 const servingsInput = document.getElementById("meal-servings");
@@ -1082,15 +1064,12 @@ const navLinks = document.querySelectorAll(".nav-link");
 function showSectionFromHash() {
   const hash = window.location.hash || "#meals";
 
-  // hide all sections
   sections.forEach((sec) => (sec.style.display = "none"));
 
-  // remove active
   navLinks.forEach((link) =>
     link.classList.remove("bg-emerald-50", "text-emerald-700"),
   );
 
-  // find active link
   const activeLink = document.querySelector(`.nav-link[href="${hash}"]`);
 
   if (!activeLink) return;
@@ -1103,12 +1082,11 @@ function showSectionFromHash() {
 window.addEventListener("load", showSectionFromHash);
 window.addEventListener("hashchange", showSectionFromHash);
 
-// Handle back button in meal details
 const backToMealsBtn = document.getElementById("back-to-meals-btn");
 if (backToMealsBtn) {
   backToMealsBtn.addEventListener("click", (e) => {
     e.preventDefault();
-    // Show meals section components again
+
     const searchFilters = document.getElementById("search-filters-section");
     const mealCategories = document.getElementById("meal-categories-section");
     const allRecipes = document.getElementById("all-recipes-section");
@@ -1121,9 +1099,6 @@ if (backToMealsBtn) {
   });
 }
 
-// =============== PRODUCTS SCANNER FUNCTIONALITY ===============
-
-// Display products grid
 function displayProducts(products) {
   const grid = document.getElementById("products-grid");
   const count = document.getElementById("products-count");
@@ -1202,7 +1177,6 @@ function getNutriScoreColor(score) {
   return colors[score] || "gray";
 }
 
-// Add product to food log
 window.addProductToLog = function (
   productId,
   productName,
@@ -1215,7 +1189,6 @@ window.addProductToLog = function (
   const foodLog = JSON.parse(localStorage.getItem("foodLog")) || [];
   const today = new Date().toDateString();
 
-  // Ensure numbers are parsed correctly
   const parsedCalories = parseFloat(calories) || 0;
   const parsedProtein = parseFloat(protein) || 0;
   const parsedCarbs = parseFloat(carbs) || 0;
@@ -1252,7 +1225,6 @@ window.addProductToLog = function (
   renderFoodLog();
 };
 
-// Search product by name
 const searchProductBtn = document.getElementById("search-product-btn");
 const productSearchInput = document.getElementById("product-search-input");
 
@@ -1273,7 +1245,6 @@ if (searchProductBtn) {
   });
 }
 
-// Search by barcode
 const barcodeBtn = document.getElementById("lookup-barcode-btn");
 const barcodeInput = document.getElementById("barcode-input");
 
@@ -1303,7 +1274,6 @@ if (barcodeBtn) {
   });
 }
 
-// Nutri-Score filter
 const filterButtons = document.querySelectorAll(".nutri-score-filter");
 filterButtons.forEach((btn) => {
   btn.addEventListener("click", () => {
@@ -1314,7 +1284,6 @@ filterButtons.forEach((btn) => {
   });
 });
 
-// Initialize food log on page load
 window.addEventListener("DOMContentLoaded", () => {
   renderFoodLog();
 
@@ -1329,7 +1298,6 @@ window.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Add Clear All button listener
   const clearBtn = document.getElementById("clear-foodlog");
   if (clearBtn) {
     clearBtn.addEventListener("click", clearFoodLog);
